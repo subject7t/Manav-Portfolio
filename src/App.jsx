@@ -14,7 +14,9 @@ import {
 const Navbar = () => (
   <header className="nav-wrapper">
     <div className="container nav-container">
-      <div className="logo">Portfolio</div>
+      <div className="logo-container">
+        <img src="/logo.png" alt="Aperture Motion Logo" className="logo-img" />
+      </div>
       <nav className="nav-links">
         <a href="#about">About</a>
         <a href="#portfolio">Portfolio</a>
