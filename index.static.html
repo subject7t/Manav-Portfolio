@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Editing & Motion Graphics Portfolio</title>
+    <!-- React and Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: #111111;
+            --accent-color: #3b82f6;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 6rem;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .hero .badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: inline-block;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 177.77%; /* 9:16 aspect ratio for shorts */
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container.landscape {
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .video-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-info p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .role-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .role-tag {
+            font-size: 0.7rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: var(--accent-color);
+        }
+
+        .skill-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .skill-card h4 {
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            background: var(--bg-color);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive adjustments */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 8rem 0 4rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const Navbar = () => (
+            <nav>
+                <div className="container">
+                    <div className="logo">Portfolio</div>
+                    <div className="nav-links">
+                        <a href="#about">About</a>
+                        <a href="#portfolio">Portfolio</a>
+                        <a href="#skills">Skills</a>
+                    </div>
+                </div>
+            </nav>
+        );
+
+        const Hero = () => (
+            <section id="about" className="hero">
+                <div className="container">
+                    <span className="badge">Video Editor & Motion Designer</span>
+                    <h1>🎬 <span>Video Editing</span> & <br/>Motion Graphics</h1>
+                    <p>
+                        I am a video editor and motion graphics creator specializing in explainer videos, marketing content, and short-form storytelling.
+                        I work with AI animation tools (Kling + ChatGPT) and editing platforms like Canva and Filmora to create engaging, fast-paced videos.
+                    </p>
+                </div>
+            </section>
+        );
+
+        const VideoCard = ({ videoId, title, description, roles, isLandscape }) => {
+            const embedUrl = `https://www.youtube.com/embed/${videoId}`;
+            return (
+                <div className="video-card">
+                    <div className={`video-container ${isLandscape ? 'landscape' : ''}`}>
+                        <iframe 
+                            src={embedUrl}
+                            title={title}
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                        ></iframe>
+                    </div>
+                    <div className="video-info">
+                        <h3>{title}</h3>
+                        <p>{description}</p>
+                        <div className="role-tags">
+                            {roles.map((role, idx) => (
+                                <span key={idx} className="role-tag">{role}</span>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const PortfolioSection = ({ id, title, description, videos }) => (
+            <section id={id}>
+                <div className="container">
+                    <div className="section-header">
+                        <h2>{title}</h2>
+                        <p>{description}</p>
+                    </div>
+                    <div className="portfolio-grid">
+                        {videos.map((vid, idx) => (
+                            <VideoCard key={idx} {...vid} />
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Skills = () => {
+            const skills = [
+                { name: "Video Editing", icon: "film" },
+                { name: "Motion Graphics", icon: "layers" },
+                { name: "AI Animation (Kling)", icon: "sparkles" },
+                { name: "Scripting (ChatGPT)", icon: "pen-tool" },
+                { name: "Canva (Advanced)", icon: "palette" },
+                { name: "Filmora", icon: "video" },
+                { name: "Shorts Optimization", icon: "trending-up" },
+                { name: "Marketing Content", icon: "megaphone" }
+            ];
+
+            return (
+                <section id="skills">
+                    <div className="container">
+                        <div className="section-header">
+                            <h2>🛠 Tools & Skills</h2>
+                            <p>Specialized tools and techniques I use to bring stories to life.</p>
+                        </div>
+                        <div className="skills-grid">
+                            {skills.map((skill, idx) => (
+                                <div key={idx} className="skill-card">
+                                    <i data-lucide={skill.icon}></i>
+                                    <h4>{skill.name}</h4>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const App = () => {
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, []);
+
+            const sections = [
+                {
+                    id: "explainer-short",
+                    title: "🔹 ENGAGING EXPLAINER (Short-Form)",
+                    description: "A concise and engaging explainer short designed to deliver information quickly through pacing and clear visuals.",
+                    videos: [
+                        {
+                            videoId: "gthsVKSpjfM",
+                            title: "Explainer Short",
+                            description: "Engagement optimization for digital platforms.",
+                            roles: ["Video editing", "Visual flow", "Engagement optimization"],
+                            isLandscape: false
+                        }
+                    ]
+                },
+                {
+                    id: "ai-animation",
+                    title: "🔹 EXPLAINER / MARKETING VIDEOS (AI Animation)",
+                    description: "AI-assisted marketing videos created using Kling for animation and ChatGPT for scripting support.",
+                    videos: [
+                        {
+                            videoId: "b0THXHH1yvo",
+                            title: "AI Marketing v1",
+                            description: "Modern marketing aesthetics suitable for social media.",
+                            roles: ["Script structuring", "AI animation", "Editing"],
+                            isLandscape: false
+                        },
+                        {
+                            videoId: "bkTp-N8csOY",
+                            title: "AI Marketing v2",
+                            description: "Visual storytelling through AI-assisted workflows.",
+                            roles: ["Script structuring", "AI animation", "Timing"],
+                            isLandscape: false
+                        },
+                        {
+                            videoId: "QP_ZrkZ8LNM",
+                            title: "AI Marketing v3",
+                            description: "Simplifying complex concepts for social media.",
+                            roles: ["AI workflow", "Editing", "Pacing"],
+                            isLandscape: false
+                        }
+                    ]
+                },
+                {
+                    id: "motion-graphics-canva",
+                    title: "🔹 MOTION GRAPHIC ANIMATION (Canva)",
+                    description: "Motion graphic videos created in Canva, focusing on clean typography and animated elements.",
+                    videos: [
+                        {
+                            videoId: "e_TXP2R6Fp0",
+                            title: "Canva Motion v1",
+                            description: "Layout animation and visual consistency.",
+                            roles: ["Motion design", "Typography", "Visual consistency"],
+                            isLandscape: false
+                        },
+                        {
+                            videoId: "6KkOdDDHCxo",
+                            title: "Canva Motion v2",
+                            description: "Clean typography and seamless transitions.",
+                            roles: ["Motion design", "Layout animation"],
+                            isLandscape: false
+                        },
+                        {
+                            videoId: "Id8c2ypsQUI",
+                            title: "Promotional Content",
+                            description: "Visually appealing layouts for marketing.",
+                            roles: ["Motion design", "Layout animation"],
+                            isLandscape: true
+                        },
+                        {
+                            videoId: "zGo3Ihp4wIg",
+                            title: "Explainer Layout",
+                            description: "Animation focus for informative content.",
+                            roles: ["Layout animation", "Typography"],
+                            isLandscape: true
+                        },
+                        {
+                            videoId: "U9oT1N6KwM0",
+                            title: "Visual Branding",
+                            description: "Motion elements for brand storytelling.",
+                            roles: ["Motion design", "Visual consistency"],
+                            isLandscape: true
+                        }
+                    ]
+                },
+                {
+                    id: "motion-graphics-filmora",
+                    title: "🔹 MOTION GRAPHICS EXPLAINER (Filmora)",
+                    description: "Short-form marketing videos edited in Filmora, using text animation and rhythm-based cuts.",
+                    videos: [
+                        {
+                            videoId: "Ora3M9hc1p8",
+                            title: "Filmora Edit v1",
+                            description: "Rhythm-based cuts for promotional messages.",
+                            roles: ["Editing", "Motion graphics", "Visual pacing"],
+                            isLandscape: false
+                        },
+                        {
+                            videoId: "5ryulQVPql4",
+                            title: "Filmora Edit v2",
+                            description: "Text animation and clear delivery.",
+                            roles: ["Editing", "Motion graphics", "Short-form"],
+                            isLandscape: false
+                        },
+                        {
+                            videoId: "AtRbnTkN5vA",
+                            title: "Filmora Edit v3",
+                            description: "Optimized for social media engagement.",
+                            roles: ["Visual pacing", "Short-form optimization"],
+                            isLandscape: false
+                        },
+                        {
+                            videoId: "ILdptfB2XhE",
+                            title: "Filmora Edit v4",
+                            description: "Effective promotional messaging.",
+                            roles: ["Editing", "Motion graphics"],
+                            isLandscape: false
+                        }
+                    ]
+                },
+                {
+                    id: "marketing-advertising",
+                    title: "🔹 MARKETING / ADVERTISING SHORT",
+                    description: "Marketing advertisement shorts designed for social media, focusing on quick hooks.",
+                    videos: [
+                        {
+                            videoId: "GrB3_r04BhY",
+                            title: "Ad Short",
+                            description: "Quick hooks and brand-friendly presentation.",
+                            roles: ["Ad editing", "Visual storytelling", "Engagement"],
+                            isLandscape: false
+                        }
+                    ]
+                }
+            ];
+
+            return (
+                <div>
+                    <Navbar />
+                    <Hero />
+                    <div id="portfolio">
+                        {sections.map(section => (
+                            <PortfolioSection key={section.id} {...section} />
+                        ))}
+                    </div>
+                    <Skills />
+                    <footer>
+                        <div className="container">
+                            <p>© 2025 Video Editing & Motion Graphics Portfolio</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
